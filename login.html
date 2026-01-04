@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated Glass Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<a href="wwwvkstudio.com" target="_blank">
+
+</a>
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Poppins, sans-serif;
+}
+
+/* animated background */
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:url('vk.jpg') no-repeat center/cover;
+  animation:bgMove 12s infinite alternate ease-in-out;
+}
+
+@keyframes bgMove{
+  0%{background-position:center}
+  100%{background-position:top}
+}
+
+/* glass card with entry animation */
+.glass-box{
+  width:380px;
+  padding:35px 25px 45px 25px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.12);
+  box-shadow:0 0 40px rgba(0,0,0,.35);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.3);
+
+  animation: popIn .9s ease forwards, float 6s ease-in-out infinite;
+  opacity:0;
+  transform: scale(.7) translateY(40px);
+}
+
+/* entry animation */
+@keyframes popIn{
+  to{
+    opacity:1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* subtle floating effect */
+@keyframes float{
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+  100%{ transform: translateY(0); }
+}
+
+.glass-box h2{
+  color:#000;
+  margin-bottom:20px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* input fields with glow */
+.input{
+  margin:15px 0;
+}
+
+.input input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:15px;
+  border:none;
+  outline:none;
+  background:rgba(255,255,255,0.7);
+  font-size:14px;
+  transition:.3s;
+}
+
+.input input:focus{
+  box-shadow:0 0 0 2px rgba(0,255,255,.6);
+  transform:scale(1.02);
+}
+
+/* forgot */
+.row{
+  display:flex;
+  justify-content:flex-end;
+}
+
+.row a{
+  font-size:12px;
+  color:#333;
+  text-decoration:none;
+}
+
+/* button with hover animation */
+button{
+  width:100%;
+  margin-top:12px;
+  padding:10px;
+  border-radius:18px;
+  border:none;
+  background:#000;
+  color:white;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+/* button ripple */
+button::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:0;
+  height:0;
+  background:white;
+  opacity:.3;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition:.4s;
+}
+
+button:hover::after{
+  width:220px;
+  height:220px;
+}
+
+/* OR text */
+.or{
+  text-align:center;
+  margin:12px 0;
+  color:#111;
+}
+
+/* social icons */
+.social{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  font-size:28px;
+}
+
+/* glowing icons */
+.icon{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.icon:hover{
+  transform:translateY(-4px) scale(1.08);
+  box-shadow:0 0 15px rgba(255,255,255,.8);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glass-box">
+
+  <h2>LOGIN</h2>
+
+  <div class="input">
+    <input type="text" placeholder="Email or username">
+  </div>
+
+  <div class="input">
+    <input type="password" placeholder="Password">
+  </div>
+
+  <div class="row">
+    <a href="#">Forgot password?</a>
+  </div>
+
+  <button>Login</button>
+
+  <p class="or">OR</p>
+
+  <div class="social">
+    <div class="icon">G</div>
+    <div class="icon">f</div>
+    <div class="icon">t</div>
+  </div>
+
+</div>
+
+</body>
+</html>
